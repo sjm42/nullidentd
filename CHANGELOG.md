@@ -17,6 +17,12 @@ each version, except for the routine `cargo update` commits, which only touch
 - This changelog.
 - README: a feature list, log levels, and instructions for serving the standard
   ident port 113, with an example systemd unit.
+- The Apache License 2.0 as an alternative to the MIT license, in
+  `LICENSE-APACHE`. `Cargo.toml` declares the project as `MIT OR Apache-2.0`.
+
+### Changed
+
+- Renamed `LICENSE` to `LICENSE-MIT`.
 
 ## [1.1.0] - 2026-10-20
 

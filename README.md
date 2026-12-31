@@ -165,4 +165,5 @@ need nightly rustfmt; stable `cargo fmt` warns about them and applies the rest.
 
 ## License
 
-MIT
+Licensed under either the [MIT license](LICENSE-MIT) or the
+[Apache License, Version 2.0](LICENSE-APACHE), at your option.
