@@ -11,17 +11,25 @@ This is a small Rust 2024 crate for `nullidentd`, a dummy RFC 1413 ident daemon.
 - `cargo build --profile minsize`: compile the size-optimized profile defined in `Cargo.toml`.
 - `cargo run -- --listen localhost:1113 --ident nobody`: run locally with explicit listen address and ident response.
 - `cargo test`: run all unit and integration tests.
-- `cargo fmt`: apply the repository rustfmt settings.
+- `cargo +nightly fmt`: apply the repository rustfmt settings. Stable `cargo fmt` ignores the import settings, with a warning.
 - `cargo clippy --all-targets --all-features`: run lint checks before submitting nontrivial changes.
 - `cargo outdated --root-deps-only`: check whether direct dependencies can be updated.
 
 ## Coding Style & Naming Conventions
 
-Use standard Rust naming: `snake_case` for functions, modules, and variables; `UpperCamelCase` for types; `SCREAMING_SNAKE_CASE` for constants such as `BUF_SZ`. Follow `rustfmt.toml`: 120-column maximum width, crate-granular imports, and grouped imports. Keep async networking code explicit and readable.
+Use standard Rust naming: `snake_case` for functions, modules, and variables; `UpperCamelCase` for types; `SCREAMING_SNAKE_CASE` for constants such as `MAX_REQUEST`. Follow `rustfmt.toml`: 120-column maximum width, crate-granular imports, and grouped imports. Keep async networking code explicit and readable.
 
 ## Testing Guidelines
 
-Use Rust's built-in test framework. Unit-test pure behavior such as option parsing and log-level selection in the relevant source file. For daemon behavior, prefer integration tests that bind to an ephemeral local port, send an ident query, and assert the fixed `USERID : UNIX :<ident>` response. Unix integration tests also exercise signals, capacity limits, and recovery from descriptor exhaustion.
+Use Rust's built-in test framework. Unit-test pure behavior such as option parsing and log-level selection in the relevant source file. For daemon behavior, prefer integration tests that bind to an ephemeral local port, send an ident query, and assert the fixed `USERID : UNIX :<ident>` response. Unix integration tests also exercise signals, capacity limits, and recovery from descriptor exhaustion. For changes to CLI options, also check `cargo run -- --help` and update the options table in `README.md`.
+
+## Changelog & Releases
+
+Keep `CHANGELOG.md` up to date in the same commit as the change it describes.
+
+- Add changes that users notice under `## [Unreleased]`: CLI options, defaults, protocol replies, limits, logging, exit status, the public library API, build requirements, licensing, and security fixes. Group them under `### Added`, `### Changed`, `### Deprecated`, `### Removed`, `### Fixed`, or `### Security`.
+- Describe the effect on the user, not the implementation. Skip refactoring, tests, and routine `cargo update` commits unless users notice the result.
+- For a release, bump `version` in `Cargo.toml`, run `cargo build` to refresh `Cargo.lock`, and move the Unreleased entries under a new `## [x.y.z] - YYYY-MM-DD` heading. Leave an empty `## [Unreleased]` section at the top and update the links at the end of the file.
 
 ## Commit & Pull Request Guidelines
 
