@@ -23,6 +23,13 @@ each version, except for the routine `cargo update` commits, which only touch
 ### Changed
 
 - Renamed `LICENSE` to `LICENSE-MIT`.
+- The program can be built without git, such as from a source archive. The branch
+  and commit are then shown as `unknown` in the `--debug` log.
+
+### Fixed
+
+- The commit shown in the `--debug` log is always the one that was built. It could
+  be an older one.
 
 ## [1.1.0] - 2026-10-20
 
