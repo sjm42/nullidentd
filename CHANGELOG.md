@@ -12,6 +12,12 @@ each version, except for the routine `cargo update` commits, which only touch
 
 ## [Unreleased]
 
+## [1.1.2] - 2027-01-01
+
+### Changed
+
+- Updated dependencies.
+
 ## [1.1.1] - 2026-12-31
 
 ### Added
@@ -149,7 +155,8 @@ Commits: "support dual stack" (d0cdd2e), "Update README.md" (da7f2a8)
 
 Commits: "Initial version working" (2a72468), "Initial commit" (35a462e)
 
-[Unreleased]: https://github.com/sjm42/nullidentd/compare/e88490c...master
+[Unreleased]: https://github.com/sjm42/nullidentd/compare/d1764f3...master
+[1.1.2]: https://github.com/sjm42/nullidentd/compare/e88490c...d1764f3
 [1.1.1]: https://github.com/sjm42/nullidentd/compare/0df120e...e88490c
 [1.1.0]: https://github.com/sjm42/nullidentd/compare/d77042d...0df120e
 [1.0.6]: https://github.com/sjm42/nullidentd/compare/29ed752...d77042d
